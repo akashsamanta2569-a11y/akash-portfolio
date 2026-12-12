@@ -17,21 +17,22 @@ export const skillGroups = [
 export const projects = [
   {
     id: "encroachment",
-    name: "AI-Powered Land Encroachment Detection",
+    name: "LandGuard AI",
     kicker: "Smart India Hackathon 2026",
-    summary: "A computer-vision concept for detecting illegal land encroachments from satellite imagery and vegetation analysis.",
+    evidence: "https://in.linkedin.com/in/prastuti-porel-5173b737b",
+    summary: "A Smart India Hackathon project exploring satellite imagery and vegetation analysis to flag possible land-use changes for review.",
     problem: "Illegal land encroachment is difficult to identify at scale from large areas of satellite imagery.",
     solution: "A computer-vision workflow using YOLOv8, OpenCV, and NDVI vegetation analysis to flag areas for human review in satellite imagery.",
     technologies: ["Python", "YOLOv8", "OpenCV", "NDVI"],
     features: ["Satellite-image analysis", "Object detection", "Vegetation analysis", "Potential encroachment identification"],
     workflow: ["Satellite imagery", "YOLOv8 + OpenCV", "NDVI analysis", "Potential encroachment signal"],
-    contribution: "Led the Smart India Hackathon 2026 team working on this project, as stated on the résumé.",
-    verified: "Project description, team-lead role, and stack are verified from the supplied résumé. Public implementation and validation evidence are pending.",
+    contribution: "Led Team BWU LandGuard AI on Smart India Hackathon problem SIH26017. A teammate publicly documented the team’s advancement to the next round.",
+    verified: "The project description comes from the résumé and team activity. Public implementation and validation evidence are pending.",
   },
 ];
 
 export const journey = [
-  { year: "2026 — Present", title: "GeeksforGeeks Campus Mantri", organization: "Brainware University", description: "Campus leadership role listed on the current résumé." },
+  { year: "2026", title: "GeeksforGeeks Campus Mantri", organization: "Brainware University", description: "Completed a six-month term as a campus representative." },
   { year: "2026", title: "Google Student Ambassador", organization: "Google", description: "Student ambassador role listed on the current résumé." },
   { year: "2026", title: "Smart India Hackathon Team Lead", organization: "Smart India Hackathon", description: "Led a team working on AI-powered land encroachment detection." },
   { year: "2026", title: "Hackathon & innovation participation", organization: "Google Student Ambassador Hackathon · AI Ignite Innovation Challenge", description: "Participant experience documented on the current résumé." },

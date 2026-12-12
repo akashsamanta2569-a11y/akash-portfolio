@@ -1,4 +1,4 @@
-import { profile, projects, skillGroups, journey } from "./data/profile.js";
+import { projects, skillGroups, journey } from "./data/profile.js";
 
 const selectAll = (selector) => [...document.querySelectorAll(selector)];
 
@@ -97,7 +97,7 @@ const openProject = (id, triggerElement = null) => {
     <div class="dialog-footer">
       <div class="tag-list">${project.technologies.map((tech) => `<span>${tech}</span>`).join("")}</div>
       <p>${project.verified}</p>
-      <a class="text-link" href="${profile.github}" target="_blank" rel="noreferrer">Visit GitHub profile <span>↗</span></a>
+      ${project.evidence ? `<a class="text-link" href="${project.evidence}" target="_blank" rel="noreferrer">Team milestone evidence <span>↗</span></a>` : ""}
     </div>`;
 
   dialog.showModal();
