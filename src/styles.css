@@ -1442,8 +1442,8 @@ h1 em,
 
 /* Scroll Animations */
 .reveal {
-  opacity: 0;
-  transform: translateY(18px);
+  opacity: 1;
+  transform: none;
   transition: opacity 0.65s ease, transform 0.65s ease;
   transition-delay: var(--delay, 0ms);
 }
@@ -1800,3 +1800,11 @@ h1 em,
     page-break-inside: avoid;
   }
 }
+
+.feature-project { display: grid; gap: 22px; }
+.feature-project h3 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; margin: 8px 0; }
+.evidence-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.cropdoc-card { margin-top: 18px; display: grid; justify-items: start; gap: 10px; }
+.feature-project figure { margin: 0; }
+.feature-project img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.feature-project figcaption { margin-top: 8px; }

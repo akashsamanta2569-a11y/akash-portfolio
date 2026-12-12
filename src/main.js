@@ -2,14 +2,6 @@ import { profile, projects, skillGroups, journey } from "./data/profile.js";
 
 const selectAll = (selector) => [...document.querySelectorAll(selector)];
 
-// Populate profile links
-selectAll("[data-github]").forEach((link) => { link.href = profile.github; });
-selectAll("[data-linkedin]").forEach((link) => { link.href = profile.linkedin; });
-selectAll("[data-resume]").forEach((link) => {
-  link.href = profile.resume;
-  link.setAttribute("download", "Akash_Samanta_Resume.pdf");
-});
-selectAll("[data-email]").forEach((link) => { link.href = `mailto:${profile.email}`; });
 const yearEl = document.querySelector("#year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
@@ -52,37 +44,6 @@ const projectCard = (project) => `
       <button class="project-detail-button" type="button" data-project="${project.id}">View project details <span aria-hidden="true">↗</span></button>
     </div>
   </article>`;
-
-// Render Signature Project
-const signature = projects.find((project) => project.signature);
-const signatureEl = document.querySelector("#signature-project");
-if (signature && signatureEl) {
-  signatureEl.innerHTML = `
-    <div class="signature-top">
-      <div>
-        <p class="eyebrow">Signature project / ${signature.kicker}</p>
-        <h3>${signature.name}</h3>
-        <p class="signature-summary">${signature.summary}</p>
-      </div>
-      <button class="round-detail-button" type="button" data-project="${signature.id}" aria-label="View ${signature.name} details">↗</button>
-    </div>
-    <div class="architecture-wrap">
-      <p class="architecture-label">How it works <span>— documented project flow</span></p>
-      <div class="architecture">
-        ${signature.workflow.map((step, index) => `
-          <div class="architecture-node"><span>0${index + 1}</span><strong>${step}</strong></div>
-          ${index < signature.workflow.length - 1 ? "<i aria-hidden='true'>→</i>" : ""}
-        `).join("")}
-      </div>
-    </div>
-    <div class="signature-bottom">
-      <div class="tag-list">${signature.technologies.map((tech) => `<span>${tech}</span>`).join("")}</div>
-      <div class="signature-actions">
-        <p>Built around personal context and accessible daily support.</p>
-        <button class="project-detail-button signature-text-btn" type="button" data-project="${signature.id}">View full architecture &amp; details <span aria-hidden="true">↗</span></button>
-      </div>
-    </div>`;
-}
 
 const projectGrid = document.querySelector("#project-grid");
 if (projectGrid) {
@@ -227,9 +188,10 @@ window.addEventListener("resize", () => {
 });
 
 // ScrollSpy / Active Link Navigation
-const sections = [...document.querySelectorAll("main section[id], #hero")];
+const sections = [...document.querySelectorAll("main > section[id]")];
 const navigationLinks = [...document.querySelectorAll(".nav a[href^='#']")];
 
+if ("IntersectionObserver" in window) {
 const navObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (!entry.isIntersecting) return;
@@ -239,7 +201,8 @@ const navObserver = new IntersectionObserver((entries) => {
       if (targetId === "hero" || targetId === "top") {
         link.removeAttribute("aria-current");
       } else {
-        link.toggleAttribute("aria-current", href === `#${targetId}`);
+        if (href === `#${targetId}`) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
       }
     });
   });
@@ -266,3 +229,5 @@ revealElements.forEach((el) => {
     el.classList.add("is-visible");
   }
 });
+
+}
